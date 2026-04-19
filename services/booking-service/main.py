@@ -15,10 +15,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr, Field
+from redis import Redis
+from redis.exceptions import RedisError
 
 APP_NAME = "Otobuscumm"
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092")
 KAFKA_TOPIC = os.getenv("KAFKA_TOPIC", "booking_topic")
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 SESSION_TTL_SECONDS = 60 * 60 * 24 * 7
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -139,6 +142,7 @@ if assets_dir.exists():
     app.mount("/static", StaticFiles(directory=assets_dir), name="static")
 
 app.producer = None
+app.redis = None
 
 
 def db_connection() -> sqlite3.Connection:
@@ -259,6 +263,41 @@ def get_user_by_id(user_id: str) -> sqlite3.Row:
     return user
 
 
+def session_cache_key(token: str) -> str:
+    return f"session:{token}"
+
+
+def cache_session(token: str, user_id: str) -> None:
+    if not app.redis:
+        return
+    try:
+        app.redis.setex(session_cache_key(token), SESSION_TTL_SECONDS, user_id)
+    except RedisError:
+        app.redis = None
+
+
+def get_cached_session_user_id(token: str) -> str | None:
+    if not app.redis:
+        return None
+    try:
+        user_id = app.redis.get(session_cache_key(token))
+    except RedisError:
+        app.redis = None
+        return None
+    if isinstance(user_id, bytes):
+        return user_id.decode("utf-8")
+    return user_id
+
+
+def clear_cached_session(token: str) -> None:
+    if not app.redis:
+        return
+    try:
+        app.redis.delete(session_cache_key(token))
+    except RedisError:
+        app.redis = None
+
+
 def create_session(user_id: str) -> str:
     token = uuid.uuid4().hex
     now = datetime.utcnow()
@@ -270,6 +309,7 @@ def create_session(user_id: str) -> str:
             (token, user_id, expires_at.isoformat(), now.isoformat()),
         )
         connection.commit()
+    cache_session(token, user_id)
     return token
 
 
@@ -277,6 +317,9 @@ def get_current_user(authorization: str | None) -> sqlite3.Row:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Oturum gecersiz.")
     token = authorization.replace("Bearer ", "", 1).strip()
+    cached_user_id = get_cached_session_user_id(token)
+    if cached_user_id:
+        return get_user_by_id(cached_user_id)
     with closing(db_connection()) as connection:
         session = connection.execute(
             "SELECT * FROM sessions WHERE token = ?",
@@ -287,7 +330,9 @@ def get_current_user(authorization: str | None) -> sqlite3.Row:
         if session["expires_at"] <= datetime.utcnow().isoformat():
             connection.execute("DELETE FROM sessions WHERE token = ?", (token,))
             connection.commit()
+            clear_cached_session(token)
             raise HTTPException(status_code=401, detail="Oturum suresi dolmus veya gecersiz.")
+    cache_session(token, session["user_id"])
     return get_user_by_id(session["user_id"])
 
 
@@ -469,6 +514,15 @@ async def connect_kafka() -> None:
             await asyncio.sleep(5)
 
 
+def connect_redis() -> None:
+    try:
+        client = Redis.from_url(REDIS_URL, decode_responses=True, socket_connect_timeout=2, socket_timeout=2)
+        client.ping()
+        app.redis = client
+    except RedisError:
+        app.redis = None
+
+
 def serve_page(page_name: str) -> FileResponse:
     if pages_dir.exists():
         target = pages_dir / page_name
@@ -482,6 +536,7 @@ def serve_page(page_name: str) -> FileResponse:
 @app.on_event("startup")
 async def startup_event() -> None:
     init_db()
+    connect_redis()
     asyncio.create_task(connect_kafka())
 
 
@@ -489,6 +544,8 @@ async def startup_event() -> None:
 async def shutdown_event() -> None:
     if app.producer:
         await app.producer.stop()
+    if app.redis:
+        app.redis.close()
 
 
 @app.get("/")
@@ -535,11 +592,18 @@ def tickets_page() -> FileResponse:
 def health() -> dict:
     with closing(db_connection()) as connection:
         connection.execute("SELECT 1").fetchone()
+    redis_ready = False
+    if app.redis:
+        try:
+            redis_ready = bool(app.redis.ping())
+        except RedisError:
+            app.redis = None
     return {
         "app": APP_NAME,
         "status": "ok",
         "database_path": str(DATABASE_PATH),
         "kafka_ready": app.producer is not None,
+        "redis_ready": redis_ready,
         "today": date.today().isoformat(),
     }
 

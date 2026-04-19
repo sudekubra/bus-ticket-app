@@ -2,3 +2,4 @@ fastapi
 uvicorn
 aiokafka
 email-validator
+redis
