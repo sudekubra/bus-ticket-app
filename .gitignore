@@ -1,2 +1,17 @@
 services/booking-service/data/
 __pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+.env
+.env.*
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
