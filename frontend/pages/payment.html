@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm | Odeme</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Otobuscumm</strong>
+        <span>Kart ile odeme</span>
+      </div>
+      <div class="user-strip">
+        <div class="pill" id="userName">Kullanici</div>
+        <button class="ghost-btn" id="logoutBtn" type="button">Cikis</button>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <a class="nav-link" href="/search" data-nav="search">Sefer Ara</a>
+          <a class="nav-link" href="/seats" data-nav="seats">Koltuk Sec</a>
+          <a class="nav-link" href="/payment" data-nav="payment">Odeme</a>
+          <a class="nav-link" href="/tickets" data-nav="tickets">Biletlerim</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="payment-grid">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h1>Odeme bilgileri</h1>
+                <p class="muted">Kart bilgileri sadece onay icin kullanilir.</p>
+              </div>
+            </div>
+
+            <form id="paymentForm" class="form-grid">
+              <label class="field-full">Kart sahibi<input id="cardName" required></label>
+              <label class="field-full">Kart numarasi<input id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" required></label>
+              <div class="inline-fields field-full">
+                <label class="field">Son kullanma<input id="cardExpiry" inputmode="numeric" placeholder="AA/YY" required></label>
+                <label class="field">CVV<input id="cardCvv" inputmode="numeric" placeholder="123" required></label>
+                <label class="field">Tutar<input id="amountField" value="Tek cekim" readonly></label>
+              </div>
+              <label class="field-full">Bilet e-postasi<input id="contactEmail" name="contact_email" type="email" required></label>
+              <label class="field-full">Bilet telefonu<input id="contactPhone" name="contact_phone" required></label>
+              <div class="coupon-row field-full">
+                <label class="field">Kupon kodu<input id="couponCode" name="coupon_code" placeholder="KUPON-XXXXXXX"></label>
+                <button type="button" class="secondary-btn" id="applyCouponBtn">Kuponu uygula</button>
+              </div>
+              <div class="coupon-info field-full" id="couponInfo"></div>
+              <p class="muted field-full">Sadece tum rakamlari bastan sona ard arda giden kart numaralari reddedilir.</p>
+              <div class="actions field-full">
+                <a class="secondary-btn" href="/seats">Koltuklara don</a>
+                <button class="primary-btn" type="submit">Odemeyi tamamla</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="content">
+            <article class="card-preview">
+              <div class="card-row">
+                <strong>Otobuscumm Pay</strong>
+                <span>VISA</span>
+              </div>
+              <div class="card-number" id="previewNumber">#### #### #### ####</div>
+              <div class="card-row">
+                <div>
+                  <small>Kart Sahibi</small>
+                  <div id="previewName">KART SAHIBI</div>
+                </div>
+                <div>
+                  <small>Son Kullanma</small>
+                  <div id="previewExpiry">AA/YY</div>
+                </div>
+              </div>
+            </article>
+
+            <section class="panel" id="paymentSummary"></section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/payment.js"></script>
+</body>
+</html>

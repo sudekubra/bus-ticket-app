@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-card">
+        <p class="eyebrow">Otobuscumm</p>
+        <h1>Soft turuncu otobus bileti deneyimi</h1>
+        <p>Kayit, giris, sefer secimi, koltuk secimi, odeme ve bilet takibi tek uygulamada.</p>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="accountView">Giris / Hesap</button>
+        <button class="nav-btn" data-view="searchView">Sefer Ara</button>
+        <button class="nav-btn" data-view="seatView">Koltuk Sec</button>
+        <button class="nav-btn" data-view="paymentView">Odeme</button>
+        <button class="nav-btn" data-view="ticketsView">Biletlerim</button>
+      </nav>
+
+      <div class="mini-summary">
+        <div class="summary-box">
+          <span>Firma</span>
+          <strong>5+</strong>
+        </div>
+        <div class="summary-box">
+          <span>Sehir</span>
+          <strong>81</strong>
+        </div>
+        <div class="summary-box">
+          <span>Giris</span>
+          <strong>2 tip</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Aydinlik Tema</p>
+          <h2>Yeni bilet al, eski biletlerini takip et</h2>
+        </div>
+        <div class="status-chip" id="authStatus">Henuz giris yapilmadi.</div>
+      </header>
+
+      <section class="view active" id="accountView">
+        <div class="page-head">
+          <div>
+            <h3>Hesap Sayfasi</h3>
+            <p>Kayit olurken ad, soyad, e-posta, telefon ve sifre; giriste iki farkli yontem.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <form id="registerForm" class="card">
+            <h4>Hesap Olustur</h4>
+            <div class="form-grid">
+              <label>Ad<input name="first_name" required></label>
+              <label>Soyad<input name="last_name" required></label>
+              <label>E-posta<input name="email" type="email" required></label>
+              <label>Telefon<input name="phone" placeholder="05xxxxxxxxx" required></label>
+              <label class="span-all">Sifre<input name="password" type="password" required></label>
+            </div>
+            <button type="submit">Kayit Ol</button>
+          </form>
+
+          <div class="card">
+            <div class="segment-control">
+              <button type="button" class="tab-btn active" data-login-tab="email">E-posta + Sifre</button>
+              <button type="button" class="tab-btn" data-login-tab="phone">Telefon + Sifre</button>
+            </div>
+
+            <form id="loginEmailForm" class="login-form">
+              <h4>Giris Yap</h4>
+              <label>E-posta<input name="email" type="email" required></label>
+              <label>Sifre<input name="password" type="password" required></label>
+              <button type="submit">E-posta ile Giris</button>
+            </form>
+
+            <form id="loginPhoneForm" class="login-form hidden">
+              <h4>Giris Yap</h4>
+              <label>Telefon<input name="phone" required></label>
+              <label>Sifre<input name="password" type="password" required></label>
+              <button type="submit">Telefon ile Giris</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="searchView">
+        <div class="page-head">
+          <div>
+            <h3>Sefer Arama Sayfasi</h3>
+            <p>Gidis ve donus seferlerini birlikte listele, farkli saat ve fiyatlari karsilastir.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="searchForm" class="form-grid">
+            <label>Nereden<select id="originSelect" required></select></label>
+            <label>Nereye<select id="destinationSelect" required></select></label>
+            <label>Gidis Tarihi<input id="departureDate" type="date" required></label>
+            <label>Donus Tarihi<input id="returnDate" type="date"></label>
+            <button type="submit" class="span-all">Seferleri Listele</button>
+          </form>
+        </div>
+
+        <div class="page-head">
+          <div>
+            <h3>Uygun Seferler</h3>
+            <p>Bir sefer sectiginde koltuk secme sayfasina gecebilirsin.</p>
+          </div>
+        </div>
+        <div id="tripResults" class="trip-groups">
+          <div class="empty-state">Seferleri gormek icin sehir ve tarih sec.</div>
+        </div>
+      </section>
+
+      <section class="view" id="seatView">
+        <div class="page-head">
+          <div>
+            <h3>Koltuk Secim Sayfasi</h3>
+            <p>Kadin yolcunun yanina sadece kadin, erkek yolcunun yanina sadece erkek yerlestirilir.</p>
+          </div>
+        </div>
+
+        <div class="seat-layout">
+          <div class="card">
+            <div class="gender-choice">
+              <label><input type="radio" name="seatGender" value="female" checked> Kadin</label>
+              <label><input type="radio" name="seatGender" value="male"> Erkek</label>
+            </div>
+
+            <div class="seat-legend">
+              <span><i class="seat-demo available"></i> Musait</span>
+              <span><i class="seat-demo female"></i> Kadin</span>
+              <span><i class="seat-demo male"></i> Erkek</span>
+              <span><i class="seat-demo selected"></i> Secili</span>
+            </div>
+
+            <div id="selectedTripInfo" class="info-box">Once bir sefer sec.</div>
+            <div id="seatMap" class="seat-map"></div>
+          </div>
+
+          <div class="card accent-card">
+            <h4>Secim Kurallari</h4>
+            <ul class="plain-list">
+              <li>Koltuklar 2+2 duzende gosterilir.</li>
+              <li>Secili koltuk yesil vurguyla belirir.</li>
+              <li>Kadin ve erkek dolu koltuklar farkli renktedir.</li>
+              <li>Uygun sefer secmeden koltuk secilmez.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="paymentView">
+        <div class="page-head">
+          <div>
+            <h3>Odeme Sayfasi</h3>
+            <p>Hesabin iletisim bilgileri otomatik dolar, istersen degistirebilirsin.</p>
+          </div>
+        </div>
+
+        <div class="payment-layout">
+          <div class="card">
+            <div id="paymentSummary" class="payment-summary">
+              <p>Sefer ve koltuk secildiginde odeme ozeti burada gorunur.</p>
+            </div>
+
+            <form id="paymentForm" class="payment-form">
+              <label>Odeme Yontemi
+                <select name="payment_method">
+                  <option value="card">Kart ile Odeme</option>
+                  <option value="transfer">Havale / EFT</option>
+                </select>
+              </label>
+
+              <div class="contact-row">
+                <label>E-posta<input id="contactEmail" name="contact_email" type="email" required></label>
+                <button type="button" id="editEmailBtn" class="secondary">Degistir</button>
+              </div>
+
+              <div class="contact-row">
+                <label>Telefon<input id="contactPhone" name="contact_phone" required></label>
+                <button type="button" id="editPhoneBtn" class="secondary">Degistir</button>
+              </div>
+
+              <button type="submit">Odemeyi Tamamla ve Bilet Olustur</button>
+            </form>
+          </div>
+
+          <div class="card accent-card">
+            <h4>Iletisim Ozeti</h4>
+            <p>Bildirimler e-posta ve SMS olarak secilen iletisim bilgilerine gonderilir.</p>
+            <p>Hesap sahibinin bilgileri varsayilan olarak doldurulur.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="ticketsView">
+        <div class="page-head">
+          <div>
+            <h3>Biletlerim Sayfasi</h3>
+            <p>Yeni biletlerin ve eski yolculuklarin ayri alanlarda gorunur.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <div class="ticket-head">
+              <h4>Yeni Biletlerim</h4>
+              <span class="badge">Yaklasan yolculuklar</span>
+            </div>
+            <div id="upcomingBookingList" class="booking-list">
+              <div class="empty-state">Henuz yeni bilet bulunmuyor.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ticket-head">
+              <h4>Eski Biletlerim</h4>
+              <span class="badge muted">Tamamlanan yolculuklar</span>
+            </div>
+            <div id="pastBookingList" class="booking-list">
+              <div class="empty-state">Henuz eski bilet bulunmuyor.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

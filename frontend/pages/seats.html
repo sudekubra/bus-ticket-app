@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm | Koltuk Sec</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Otobuscumm</strong>
+        <span>Koltuk secimi</span>
+      </div>
+      <div class="user-strip">
+        <div class="pill" id="userName">Kullanici</div>
+        <button class="ghost-btn" id="logoutBtn" type="button">Cikis</button>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <a class="nav-link" href="/search" data-nav="search">Sefer Ara</a>
+          <a class="nav-link" href="/seats" data-nav="seats">Koltuk Sec</a>
+          <a class="nav-link" href="/payment" data-nav="payment">Odeme</a>
+          <a class="nav-link" href="/tickets" data-nav="tickets">Biletlerim</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h1>Sefer ozeti</h1>
+            </div>
+          </div>
+          <div id="tripSummary"></div>
+          <div id="tripFeatures"></div>
+        </section>
+
+        <section class="panel">
+          <div class="seat-toolbar">
+            <div class="legend">
+              <span><i class="dot" style="background:#edf3ff"></i> Musait</span>
+              <span><i class="dot" style="background:#ffe2ec"></i> Kadin</span>
+              <span><i class="dot" style="background:#ddecff"></i> Erkek</span>
+              <span><i class="dot" style="background:#12936b"></i> Secili</span>
+            </div>
+            <div class="pill">Tek seferde 5 bilet</div>
+          </div>
+
+          <div class="bus-shell">
+            <div class="bus-front">
+              <div class="driver-zone">
+                <div class="steering-wheel"></div>
+              </div>
+              <div class="front-sign">2+1 Konfor</div>
+              <div class="door-zone">
+                <div class="door-leaf"></div>
+              </div>
+            </div>
+            <div class="bus-window"></div>
+            <div class="bus-body">
+              <div class="seat-map horizontal-seat-map" id="seatMap"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Secilen koltuklar</h2>
+              <p class="muted">Her koltuk icin yolcu tipini ayri belirleyebilirsin.</p>
+            </div>
+          </div>
+          <div id="selectedSeatsPanel"></div>
+          <div class="actions">
+            <a class="secondary-btn" href="/search">Baska sefer sec</a>
+            <button class="primary-btn" id="continueBtn" type="button">Odeme adimina gec</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/seats.js"></script>
+</body>
+</html>

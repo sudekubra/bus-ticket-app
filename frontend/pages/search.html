@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm | Sefer Ara</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Otobuscumm</strong>
+        <span>Sefer arama</span>
+      </div>
+      <div class="user-strip">
+        <div class="pill" id="userName">Kullanici</div>
+        <button class="ghost-btn" id="logoutBtn" type="button">Cikis</button>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <a class="nav-link" href="/search" data-nav="search">Sefer Ara</a>
+          <a class="nav-link" href="/seats" data-nav="seats">Koltuk Sec</a>
+          <a class="nav-link" href="/payment" data-nav="payment">Odeme</a>
+          <a class="nav-link" href="/tickets" data-nav="tickets">Biletlerim</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h1>Sefer ara</h1>
+              <p class="muted">Nereden nereye gidecegini sec ve uygun saatleri gor.</p>
+            </div>
+          </div>
+
+          <form id="searchForm" class="form-grid">
+            <label class="field">Nereden<select id="origin" required></select></label>
+            <label class="field">Nereye<select id="destination" required></select></label>
+            <label class="field-full date-field">Tarih<input id="travelDate" class="date-input-large" type="date" required></label>
+            <div class="calendar-note-card field-full">
+              <div class="calendar-note-head">
+                <strong>Ozel gun notlari</strong>
+                <span class="muted">Sectigin tarihe yakin onemli gunleri burada gorebilirsin.</span>
+              </div>
+              <div class="calendar-note-list" id="calendarNotes"></div>
+            </div>
+            <div class="actions field-full">
+              <button class="primary-btn" type="submit">Seferleri listele</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Uygun seferler</h2>
+            </div>
+          </div>
+          <div class="trip-list" id="tripResults">
+            <div class="empty-state">Arama yaptiginda seferler burada listelenecek.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/search.js"></script>
+</body>
+</html>

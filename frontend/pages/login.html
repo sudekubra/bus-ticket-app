@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm | Giris</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Otobuscumm</strong>
+        <span>Online otobus bileti</span>
+      </div>
+      <div class="pill">Guvenli hesap girisi</div>
+    </header>
+
+    <section class="auth-wrap single-auth">
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h1>Giris yap</h1>
+            <p class="muted">Sadece e-posta ve sifre ile hesabina gir.</p>
+          </div>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label class="field-full">E-posta<input name="email" type="email" required></label>
+          <label class="field-full">Sifre<input name="password" type="password" required></label>
+          <div class="actions field-full">
+            <button class="primary-btn" type="submit">Giris yap</button>
+          </div>
+        </form>
+        <p class="auth-switch">Hesabin yoksa <a href="/register">hesap olustur</a></p>
+      </article>
+    </section>
+  </div>
+
+  <script type="module" src="/static/js/login.js"></script>
+</body>
+</html>

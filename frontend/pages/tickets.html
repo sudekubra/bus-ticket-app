@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otobuscumm | Biletlerim</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Otobuscumm</strong>
+        <span>Biletlerim</span>
+      </div>
+      <div class="user-strip">
+        <div class="pill" id="userName">Kullanici</div>
+        <button class="ghost-btn" id="logoutBtn" type="button">Cikis</button>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <a class="nav-link" href="/search" data-nav="search">Sefer Ara</a>
+          <a class="nav-link" href="/seats" data-nav="seats">Koltuk Sec</a>
+          <a class="nav-link" href="/payment" data-nav="payment">Odeme</a>
+          <a class="nav-link" href="/tickets" data-nav="tickets">Biletlerim</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="tickets-grid">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h1>Yaklasan biletler</h1>
+              </div>
+            </div>
+            <div class="booking-list" id="upcomingList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Gecmis biletler</h2>
+              </div>
+            </div>
+            <div class="booking-list" id="pastList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Aciga alinanlar ve kuponlar</h2>
+              </div>
+            </div>
+            <div class="booking-list" id="openedList"></div>
+            <div class="booking-list" id="couponList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/tickets.js"></script>
+</body>
+</html>
